@@ -596,6 +596,7 @@ p {
 }
 
 .pub-list {
+  --pub-preview-width: 216px;
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
@@ -603,13 +604,8 @@ p {
 
 .pub-item {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: var(--pub-preview-width) 1fr;
   gap: 2rem;
-}
-
-.pub-item-wide-preview {
-  --pub-preview-width: 216px;
-  grid-template-columns: var(--pub-preview-width) minmax(0, 1fr);
 }
 
 .pub-title {
