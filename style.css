@@ -603,8 +603,13 @@ p {
 
 .pub-item {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: var(--pub-preview-width, 160px) 1fr;
   gap: 2rem;
+}
+
+.pub-item-wide-preview {
+  --pub-preview-width: 216px;
+  column-gap: 1.5rem;
 }
 
 .pub-title {
@@ -2951,7 +2956,7 @@ p {
   }
 
   .pub-item-animated {
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: var(--pub-preview-width, 160px) minmax(0, 1fr);
   }
 
   @media (max-width: 540px) {
@@ -2961,7 +2966,7 @@ p {
     }
 
     .pub-preview {
-      width: min(100%, 190px);
+      width: min(100%, var(--pub-preview-width, 190px));
     }
   }
 
